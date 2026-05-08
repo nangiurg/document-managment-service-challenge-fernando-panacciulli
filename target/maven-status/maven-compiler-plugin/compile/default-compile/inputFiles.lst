@@ -1,0 +1,17 @@
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\config\MinioConfig.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\controller\DocumentController.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\DocumentManagementServiceChallengeApplication.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\dto\DocumentDownloadResponse.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\dto\DocumentResponse.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\dto\DocumentSearchRequest.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\entity\Document.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\entity\Tag.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\DocumentNotFoundException.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\GlobalExceptionHandler.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\InvalidFileException.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\StorageException.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\mapper\DocumentMapper.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\repository\DocumentRepository.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\repository\TagRepository.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\service\DocumentService.java
+D:\Documentos\GitHub\Programacion\old\document-management-service-challenge\src\main\java\com\clara\ops\challenge\document_management_service_challenge\service\MinioService.java

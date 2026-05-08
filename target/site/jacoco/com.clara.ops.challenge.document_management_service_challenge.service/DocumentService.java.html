@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DocumentService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">document-management-service-challenge</a> &gt; <a href="index.source.html" class="el_package">com.clara.ops.challenge.document_management_service_challenge.service</a> &gt; <span class="el_source">DocumentService.java</span></div><h1>DocumentService.java</h1><pre class="source lang-java linenums">package com.clara.ops.challenge.document_management_service_challenge.service;
+
+import com.clara.ops.challenge.document_management_service_challenge.dto.DocumentDownloadResponse;
+import com.clara.ops.challenge.document_management_service_challenge.dto.DocumentResponse;
+import com.clara.ops.challenge.document_management_service_challenge.dto.DocumentSearchRequest;
+import com.clara.ops.challenge.document_management_service_challenge.entity.Document;
+import com.clara.ops.challenge.document_management_service_challenge.entity.Tag;
+import com.clara.ops.challenge.document_management_service_challenge.exception.DocumentNotFoundException;
+import com.clara.ops.challenge.document_management_service_challenge.exception.InvalidFileException;
+import com.clara.ops.challenge.document_management_service_challenge.mapper.DocumentMapper;
+import com.clara.ops.challenge.document_management_service_challenge.repository.DocumentRepository;
+import com.clara.ops.challenge.document_management_service_challenge.repository.TagRepository;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+<span class="fc" id="L26">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class DocumentService {
+
+  private static final String PDF_CONTENT_TYPE = &quot;application/pdf&quot;;
+
+  private final MinioService minioService;
+  private final DocumentRepository documentRepository;
+  private final TagRepository tagRepository;
+  private final DocumentMapper documentMapper;
+
+  @Transactional
+  public DocumentResponse upload(
+      MultipartFile file, String userName, String documentName, List&lt;String&gt; tags) {
+
+<span class="fc" id="L42">    validateFile(file);</span>
+
+    // Path: user/documentName.pdf
+<span class="fc" id="L45">    String objectPath = buildObjectPath(userName, documentName);</span>
+
+    try {
+<span class="fc" id="L48">      minioService.upload(file.getInputStream(), objectPath, PDF_CONTENT_TYPE);</span>
+<span class="nc" id="L49">    } catch (IOException e) {</span>
+<span class="nc" id="L50">      throw new InvalidFileException(&quot;Could not read file input stream: &quot; + e.getMessage());</span>
+<span class="fc" id="L51">    }</span>
+
+<span class="fc" id="L53">    List&lt;Tag&gt; resolvedTags = resolveTags(tags);</span>
+
+<span class="fc" id="L55">    Document document = new Document();</span>
+<span class="fc" id="L56">    document.setUserName(userName);</span>
+<span class="fc" id="L57">    document.setDocumentName(documentName);</span>
+<span class="fc" id="L58">    document.setMinioPath(objectPath);</span>
+<span class="fc" id="L59">    document.setFileSize(file.getSize());</span>
+<span class="fc" id="L60">    document.setFileType(PDF_CONTENT_TYPE);</span>
+<span class="fc" id="L61">    document.setCreatedAt(LocalDateTime.now());</span>
+<span class="fc" id="L62">    document.setTags(resolvedTags);</span>
+
+<span class="fc" id="L64">    Document saved = documentRepository.save(document);</span>
+<span class="fc" id="L65">    log.info(&quot;Document saved with id: {}&quot;, saved.getId());</span>
+
+<span class="fc" id="L67">    return documentMapper.toResponse(saved);</span>
+  }
+
+  @Transactional(readOnly = true)
+  public Page&lt;DocumentResponse&gt; search(DocumentSearchRequest request, int page, int size) {
+<span class="fc" id="L72">    Pageable pageable = PageRequest.of(page, size);</span>
+
+    List&lt;String&gt; tags =
+<span class="pc bpc" id="L75" title="1 of 4 branches missed.">        (request.getTags() != null &amp;&amp; !request.getTags().isEmpty()) ? request.getTags() : null;</span>
+
+<span class="fc" id="L77">    Page&lt;Document&gt; documents =</span>
+<span class="fc" id="L78">        documentRepository.search(request.getUserName(), request.getDocumentName(), tags, pageable);</span>
+
+<span class="fc" id="L80">    return documents.map(documentMapper::toResponse);</span>
+  }
+
+  @Transactional(readOnly = true)
+  public DocumentDownloadResponse download(UUID id) {
+<span class="fc" id="L85">    Document document =</span>
+<span class="fc" id="L86">        documentRepository.findById(id).orElseThrow(() -&gt; new DocumentNotFoundException(id));</span>
+
+<span class="fc" id="L88">    String presignedUrl = minioService.generatePresignedDownloadUrl(document.getMinioPath());</span>
+
+<span class="fc" id="L90">    return DocumentDownloadResponse.builder()</span>
+<span class="fc" id="L91">        .id(document.getId())</span>
+<span class="fc" id="L92">        .documentName(document.getDocumentName())</span>
+<span class="fc" id="L93">        .downloadUrl(presignedUrl)</span>
+<span class="fc" id="L94">        .build();</span>
+  }
+
+  private void validateFile(MultipartFile file) {
+<span class="pc bpc" id="L98" title="1 of 4 branches missed.">    if (file == null || file.isEmpty()) {</span>
+<span class="fc" id="L99">      throw new InvalidFileException(&quot;File must not be empty&quot;);</span>
+    }
+<span class="fc" id="L101">    String contentType = file.getContentType();</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">    if (!PDF_CONTENT_TYPE.equals(contentType)) {</span>
+<span class="fc" id="L103">      throw new InvalidFileException(&quot;Only PDF files are allowed. Received: &quot; + contentType);</span>
+    }
+<span class="fc" id="L105">  }</span>
+
+  private String buildObjectPath(String userName, String documentName) {
+    // Sanitizar para evitar path traversal
+<span class="fc" id="L109">    String safeUser = userName.replaceAll(&quot;[^a-zA-Z0-9_\\-]&quot;, &quot;_&quot;);</span>
+<span class="fc" id="L110">    String safeName = documentName.replaceAll(&quot;[^a-zA-Z0-9_\\-]&quot;, &quot;_&quot;);</span>
+<span class="fc" id="L111">    return safeUser + &quot;/&quot; + safeName + &quot;.pdf&quot;;</span>
+  }
+
+  /**
+   * Busca el tag por nombre en la BD; si no existe lo crea. Esto evita duplicados y centraliza la
+   * gestión de tags.
+   */
+  private List&lt;Tag&gt; resolveTags(List&lt;String&gt; tagNames) {
+<span class="pc bpc" id="L119" title="1 of 4 branches missed.">    if (tagNames == null || tagNames.isEmpty()) {</span>
+<span class="fc" id="L120">      return List.of();</span>
+    }
+<span class="fc" id="L122">    return tagNames.stream()</span>
+<span class="fc" id="L123">        .map(</span>
+            name -&gt;
+<span class="fc" id="L125">                tagRepository.findByName(name).orElseGet(() -&gt; tagRepository.save(new Tag(name))))</span>
+<span class="fc" id="L126">        .toList();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>

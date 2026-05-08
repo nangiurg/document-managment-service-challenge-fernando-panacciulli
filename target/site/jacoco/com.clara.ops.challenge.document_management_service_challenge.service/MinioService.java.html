@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MinioService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">document-management-service-challenge</a> &gt; <a href="index.source.html" class="el_package">com.clara.ops.challenge.document_management_service_challenge.service</a> &gt; <span class="el_source">MinioService.java</span></div><h1>MinioService.java</h1><pre class="source lang-java linenums">package com.clara.ops.challenge.document_management_service_challenge.service;
+
+import com.clara.ops.challenge.document_management_service_challenge.exception.StorageException;
+import io.minio.*;
+import io.minio.http.Method;
+import jakarta.annotation.PostConstruct;
+import java.io.InputStream;
+import java.util.concurrent.TimeUnit;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+<span class="fc" id="L14">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class MinioService {
+
+  // 10 MB — tamaño de cada parte en el multipart upload
+  private static final long PART_SIZE = 10 * 1024 * 1024;
+
+  // URL presignada válida por 1 hora
+  private static final int PRESIGNED_URL_EXPIRY_MINUTES = 60;
+
+  private final MinioClient minioClient;
+
+  @Value(&quot;${minio.bucket}&quot;)
+  private String bucketName;
+
+  @PostConstruct
+  public void createBucketIfNotExists() {
+    try {
+<span class="fc" id="L33">      boolean found =</span>
+<span class="fc" id="L34">          minioClient.bucketExists(BucketExistsArgs.builder().bucket(bucketName).build());</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">      if (!found) {</span>
+<span class="fc" id="L36">        minioClient.makeBucket(MakeBucketArgs.builder().bucket(bucketName).build());</span>
+<span class="fc" id="L37">        log.info(&quot;Bucket '{}' created&quot;, bucketName);</span>
+      }
+<span class="fc" id="L39">    } catch (Exception e) {</span>
+<span class="fc" id="L40">      throw new StorageException(&quot;Error initializing bucket&quot;, e);</span>
+<span class="fc" id="L41">    }</span>
+<span class="fc" id="L42">  }</span>
+
+  /**
+   * Sube un archivo a MinIO usando streaming chunked (multipart automático). objectSize = -1 indica
+   * a MinIO que use multipart upload, evitando cargar el archivo completo en memoria.
+   */
+  public void upload(InputStream inputStream, String objectPath, String contentType) {
+    try {
+<span class="fc" id="L50">      minioClient.putObject(</span>
+<span class="fc" id="L51">          PutObjectArgs.builder().bucket(bucketName).object(objectPath).stream(</span>
+                  inputStream, -1, PART_SIZE)
+<span class="fc" id="L53">              .contentType(contentType)</span>
+<span class="fc" id="L54">              .build());</span>
+<span class="fc" id="L55">      log.info(&quot;File uploaded to MinIO: {}&quot;, objectPath);</span>
+<span class="fc" id="L56">    } catch (Exception e) {</span>
+<span class="fc" id="L57">      throw new StorageException(&quot;Error uploading file to MinIO&quot;, e);</span>
+<span class="fc" id="L58">    }</span>
+<span class="fc" id="L59">  }</span>
+
+  /** Genera una URL presignada temporal para descarga segura. */
+  public String generatePresignedDownloadUrl(String objectPath) {
+    try {
+<span class="pc" id="L64">      return minioClient.getPresignedObjectUrl(</span>
+<span class="fc" id="L65">          GetPresignedObjectUrlArgs.builder()</span>
+<span class="fc" id="L66">              .method(Method.GET)</span>
+<span class="fc" id="L67">              .bucket(bucketName)</span>
+<span class="fc" id="L68">              .object(objectPath)</span>
+<span class="fc" id="L69">              .expiry(PRESIGNED_URL_EXPIRY_MINUTES, TimeUnit.MINUTES)</span>
+<span class="fc" id="L70">              .build());</span>
+<span class="fc" id="L71">    } catch (Exception e) {</span>
+<span class="fc" id="L72">      throw new StorageException(&quot;Error generating presigned URL&quot;, e);</span>
+    }
+  }
+
+  public String getBucketName() {
+<span class="nc" id="L77">    return bucketName;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>

@@ -1,0 +1,14 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.dto,DocumentSearchRequest,0,3,0,0,0,1,0,1,0,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.controller,DocumentController,0,33,0,0,0,7,0,3,0,3
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.entity,Document,0,8,0,0,0,2,0,1,0,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.entity,Tag,0,6,0,0,0,3,0,1,0,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.config,MinioConfig,11,3,0,0,1,1,1,1,1,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.service,MinioService,5,98,0,2,1,28,1,5,1,4
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.service,DocumentService,8,204,3,11,2,45,3,14,0,10
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge,DocumentManagementServiceChallengeApplication,5,3,0,0,2,1,1,1,1,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.mapper,DocumentMapper,30,3,0,0,10,1,1,1,1,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.exception,GlobalExceptionHandler,20,33,0,0,9,12,2,4,2,4
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.exception,StorageException,0,5,0,0,0,2,0,1,0,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.exception,InvalidFileException,0,4,0,0,0,2,0,1,0,1
+document-management-service-challenge,com.clara.ops.challenge.document_management_service_challenge.exception,DocumentNotFoundException,0,6,0,0,0,2,0,1,0,1

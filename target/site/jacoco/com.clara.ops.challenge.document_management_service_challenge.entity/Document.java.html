@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Document.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">document-management-service-challenge</a> &gt; <a href="index.source.html" class="el_package">com.clara.ops.challenge.document_management_service_challenge.entity</a> &gt; <span class="el_source">Document.java</span></div><h1>Document.java</h1><pre class="source lang-java linenums">package com.clara.ops.challenge.document_management_service_challenge.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = &quot;documents&quot;,
+    indexes = {
+      @Index(name = &quot;idx_documents_user&quot;, columnList = &quot;user_name&quot;),
+      @Index(name = &quot;idx_documents_name&quot;, columnList = &quot;document_name&quot;),
+      @Index(name = &quot;idx_documents_created_at&quot;, columnList = &quot;created_at&quot;)
+    })
+@Getter
+@Setter
+<span class="fc" id="L21">public class Document {</span>
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.UUID)
+  @Column(name = &quot;id&quot;, updatable = false, nullable = false)
+  private UUID id;
+
+  @Column(name = &quot;user_name&quot;, nullable = false)
+  private String userName;
+
+  @Column(name = &quot;document_name&quot;, nullable = false)
+  private String documentName;
+
+  @Column(name = &quot;minio_path&quot;, nullable = false, length = 1000)
+  private String minioPath;
+
+  @Column(name = &quot;file_size&quot;, nullable = false)
+  private Long fileSize;
+
+  @Column(name = &quot;file_type&quot;, nullable = false)
+  private String fileType;
+
+  @Column(name = &quot;created_at&quot;, nullable = false)
+  private LocalDateTime createdAt;
+
+<span class="fc" id="L46">  @ManyToMany(</span>
+      cascade = {CascadeType.PERSIST, CascadeType.MERGE},
+      fetch = FetchType.LAZY)
+  @JoinTable(
+      name = &quot;document_tags&quot;,
+      joinColumns = @JoinColumn(name = &quot;document_id&quot;),
+      inverseJoinColumns = @JoinColumn(name = &quot;tag_id&quot;))
+  private List&lt;Tag&gt; tags = new ArrayList&lt;&gt;();
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>

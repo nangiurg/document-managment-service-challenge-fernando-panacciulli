@@ -1,0 +1,25 @@
+FDR95NzRlnlNgMQDK9qqvzEQW8TW14QE6zEPNWh5phA=
+docs\minio-local-setup.md 2026-05-07T09:59:48Z
+README.md 2026-05-07T09:59:48Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\config\MinioConfig.java 2026-05-08T23:17:47.665825500Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\controller\DocumentController.java 2026-05-08T23:17:47.666825100Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\DocumentManagementServiceChallengeApplication.java 2026-05-07T09:59:48Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\dto\DocumentDownloadResponse.java 2026-05-08T23:17:47.666825100Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\dto\DocumentResponse.java 2026-05-08T23:17:47.667822800Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\dto\DocumentSearchRequest.java 2026-05-08T23:17:47.667822800Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\entity\Document.java 2026-05-08T23:17:47.668824300Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\entity\Tag.java 2026-05-08T23:17:47.668824300Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\DocumentNotFoundException.java 2026-05-08T23:17:47.669825200Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\GlobalExceptionHandler.java 2026-05-08T23:17:47.669825200Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\InvalidFileException.java 2026-05-08T23:17:47.669825200Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\exception\StorageException.java 2026-05-08T23:17:47.670823100Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\mapper\DocumentMapper.java 2026-05-08T23:17:47.670823100Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\repository\DocumentRepository.java 2026-05-08T23:17:47.671825800Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\repository\TagRepository.java 2026-05-08T23:17:47.671825800Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\service\DocumentService.java 2026-05-08T23:17:47.672822700Z
+src\main\java\com\clara\ops\challenge\document_management_service_challenge\service\MinioService.java 2026-05-08T23:17:47.672822700Z
+src\test\java\com\clara\ops\challenge\document_management_service_challenge\controller\DocumentControllerTest.java 2026-05-08T23:17:47.680343100Z
+src\test\java\com\clara\ops\challenge\document_management_service_challenge\DocumentManagementServiceChallengeApplicationTests.java 2026-05-08T23:17:47.679343Z
+src\test\java\com\clara\ops\challenge\document_management_service_challenge\integration\DocumentIntegrationTest.java 2026-05-08T23:17:47.680343100Z
+src\test\java\com\clara\ops\challenge\document_management_service_challenge\service\DocumentServiceTest.java 2026-05-08T23:17:47.681346Z
+src\test\java\com\clara\ops\challenge\document_management_service_challenge\service\MinioServiceTest.java 2026-05-08T23:17:47.681346Z
